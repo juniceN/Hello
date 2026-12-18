@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coffee Sometime? ☕</title>
   <style>
-    /* =========================================
-       1. COLORS & BASIC PAGE STYLES
-       Change hex colors here to restyle the page
-       ========================================= */
+
     :root {
       --cream: #faf6f0;
       --latte: #f2e8dc;
@@ -47,9 +44,6 @@
       display: none;
     }
 
-    /* =========================================
-       2. TOP BAR & PERSONALIZE DRAWER
-       ========================================= */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -131,15 +125,11 @@
       font-size: 0.92rem;
     }
 
-    /* =========================================
-       3. HERO SECTION & COFFEE CUP ANIMATION
-       ========================================= */
     .hero {
       text-align: center;
       padding: 40px 0 36px;
     }
 
-    /* Stacked top-to-bottom buttons */
     .hero-actions {
       display: flex;
       flex-direction: column;
@@ -245,9 +235,6 @@
       background: var(--roast);
     }
 
-    /* =========================================
-       4. CUSTOMIZER SECTIONS & OPTION CARDS
-       ========================================= */
     .section-title-box {
       text-align: center;
       margin-bottom: 24px;
@@ -362,13 +349,14 @@
       color: var(--oat);
     }
 
+    .full-width-btn {
+      width: 100%;
+    }
+
     .custom-time-box {
       margin-top: 12px;
     }
 
-    /* =========================================
-       5. RESPONSE / RSVP SECTION
-       ========================================= */
     .rsvp-box {
       background: var(--latte);
       border: 1px solid var(--oat);
@@ -451,11 +439,35 @@
       font-size: 0.85rem;
       margin-top: 8px;
     }
+
+    .flower-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 2rem;
+      user-select: none;
+      animation: popAndFloat 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popAndFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(-20deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(-50%, -70%) scale(1.25) rotate(10deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift, 0px)), -160px) scale(0.9) rotate(25deg);
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- TOP BAR WITH PERSONALIZE BUTTON -->
+
     <header class="topbar">
       <div><span class="dot"></span>A small invitation</div>
       <button type="button" class="personalize-btn" id="togglePersonalize">
@@ -463,7 +475,6 @@
       </button>
     </header>
 
-    <!-- DRAWER WHERE SHE CAN ALSO EDIT HER NAME OR YOURS FREELY -->
     <div id="personalizePanel" class="panel hidden">
       <div class="panel-header">
         <span>Customize Invite Names</span>
@@ -481,7 +492,6 @@
       </div>
     </div>
 
-    <!-- HERO SECTION WITH STEAMING COFFEE CUP SVG -->
     <section class="hero">
       <div class="cup-wrap">
         <svg viewBox="0 0 140 140" width="100%" height="100%" aria-label="Steaming cup of coffee">
@@ -500,22 +510,20 @@
       </div>
 
       <h1>
-        Life’s too short for bad coffee <span class="hero-accent">sometime</span>
+        Perhaps we could share a cup of drinks <span class="hero-accent">sometime</span>
       </h1>
 
       <!-- INVITATION NOTE CARD -->
       <div class="note-card">
         <p style="font-family: Georgia, serif; font-size: 1.1rem; margin-top: 0;">
-          Hi 👋 <span id="displayRecipient" class="highlight-name">Liana</span>,
+          Hi 👋 <span id="displayRecipient" class="highlight-name"></span>,
         </p>
         <p style="color: var(--roast);">
-          No big agenda, no rush just wanted to see if you’d be up for grabbing a cup of
-          coffee or tea/matcha! Zero pressure at all if you're busy or
-          not up for it, no worries it's okay.
+          Maybe we could share a cup of coffee and a little conversation sometime? I'd love to spend a little time with you and get to know you better. But if you're not up for it, that's totally okay.
         </p>
         <div class="note-footer">
-          <span>— <span id="displaySender">Junice</span></span>
-          <span style="font-size: 0.78rem; opacity: 0.75;">No pressure, good vibes only</span>
+          <span>— <span id="displaySender"></span></span>
+          <span style="font-size: 0.78rem; opacity: 0.75;">No pressure at all</span>
         </div>
       </div>
 
@@ -528,13 +536,13 @@
       </div>
     </section>
 
-    <!-- 3-STEP CUSTOMIZER -->
+    <!-- 4-STEP CUSTOMIZER -->
     <section id="customizer">
       <div class="section-title-box">
         <span class="badge">Build Your Ideal Break</span>
         <h2>How do you take your coffee dates?</h2>
         <p style="color: var(--roast); font-size: 0.9rem; margin: 0;">
-          Tap whatever sounds nicest—no commitment required.
+          Tap whatever sounds nicest , no commitment required.
         </p>
       </div>
 
@@ -588,7 +596,7 @@
           <button type="button" class="option-card selected" data-value="Weekday Afternoon">
             <div class="option-icon">🌤️</div>
             <div class="option-title">Weekday Afternoon</div>
-            <div class="option-sub">Mid day or after class reset</div>
+            <div class="option-sub">Mid day or after class</div>
           </button>
           <button type="button" class="option-card" data-value="Saturday Morning">
             <div class="option-icon">🥐</div>
@@ -620,7 +628,7 @@
         <div class="grid-2" data-group="spot">
           <button type="button" class="option-card selected" data-value="Cozy Corner Café">
             <div class="option-icon">🛋️</div>
-            <div class="option-title">Cozy Corner Café</div>
+            <div class="option-title">Cozy Corner Cafe</div>
             <div class="option-sub">Warm lighting & comfy seats</div>
           </button>
           <button type="button" class="option-card" data-value="Sunny Outdoor Patio">
@@ -639,6 +647,19 @@
             <div class="option-sub">You pick the place</div>
           </button>
         </div>
+      </div>
+
+      <!-- STEP 4: OPTIONAL (LEAVE EVERYTHING TO ME) -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-num">4</span>
+          <h3>Optional: Don't want to decide?</h3>
+        </div>
+        <button type="button" class="option-card full-width-btn" id="optionalDecideBtn">
+          <div class="option-icon">🌸</div>
+          <div class="option-title">Optional: Leave everything to me</div>
+          <div class="option-sub">I’ll decide everything just send me your available day :'></div>
+        </button>
       </div>
     </section>
 
@@ -677,7 +698,6 @@
         <button type="button" class="text-link" id="backFromPassBtn">Back to invite</button>
       </div>
 
-      <!-- Accepted view if she clicks "Yes, I'm in!" -->
       <div id="celebrationView" class="hidden">
         <div style="font-size: 1.8rem;">🌸 ☕ 🌸</div>
         <h2>Sounds like a plan!</h2>
@@ -689,13 +709,12 @@
   </div>
 
   <script>
-    // =========================================
-    // 1. STATE (Stores what is currently picked)
-    // =========================================
+
     const state = {
       drink: "Iced Oat Latte",
       time: "Weekday Afternoon",
-      spot: "Cozy Corner Café"
+      spot: "Cozy Corner Café",
+      leaveEverythingToMe: false
     };
 
     function getTimeText() {
@@ -708,15 +727,17 @@
 
     function updatePreview() {
       const preview = document.querySelector("#livePreviewLine");
-      preview.innerHTML =
-        `Current vibe: <strong>${state.drink}</strong> · ` +
-        `<strong>${getTimeText()}</strong> · ` +
-        `<strong>${state.spot}</strong>`;
+      if (state.leaveEverythingToMe) {
+        preview.innerHTML =
+          `Current vibe: <strong>I'll decide everything — just send me your available day 🌸</strong>`;
+      } else {
+        preview.innerHTML =
+          `Current vibe: <strong>${state.drink}</strong> · ` +
+          `<strong>${getTimeText()}</strong> · ` +
+          `<strong>${state.spot}</strong>`;
+      }
     }
 
-    // =========================================
-    // 2. PERSONALIZE DRAWER (Names update live)
-    // =========================================
     const personalizePanel = document.querySelector("#personalizePanel");
     const recipientInput = document.querySelector("#recipientInput");
     const senderInput = document.querySelector("#senderInput");
@@ -742,11 +763,9 @@
     recipientInput.addEventListener("input", syncNames);
     senderInput.addEventListener("input", syncNames);
 
-    // =========================================
-    // 3. OPTION BUTTONS (Steps 1, 2, and 3)
-    // =========================================
     const customTimeWrapper = document.querySelector("#customTimeWrapper");
     const customTimeInput = document.querySelector("#customTimeInput");
+    const optionalDecideBtn = document.querySelector("#optionalDecideBtn");
 
     document.querySelectorAll("[data-group]").forEach((group) => {
       const groupKey = group.dataset.group;
@@ -754,6 +773,9 @@
 
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
+          state.leaveEverythingToMe = false;
+          optionalDecideBtn.classList.remove("selected");
+
           buttons.forEach((b) => b.classList.remove("selected"));
           btn.classList.add("selected");
 
@@ -774,9 +796,42 @@
 
     customTimeInput.addEventListener("input", updatePreview);
 
-    // =========================================
-    // 4. YES & RAIN CHECK BUTTONS
-    // =========================================
+    function popFlowers(event) {
+      const flowers = ["🌸", "🌺", "🌷", "🌼", "💐", "🌻"];
+      const rect = optionalDecideBtn.getBoundingClientRect();
+      const baseX = event.clientX || rect.left + rect.width / 2;
+      const baseY = event.clientY || rect.top + rect.height / 2;
+
+      for (let i = 0; i < 8; i++) {
+        const flower = document.createElement("span");
+        flower.className = "flower-pop";
+        flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+        const offsetX = (Math.random() - 0.5) * 140;
+        const offsetY = (Math.random() - 0.5) * 40;
+        const drift = (Math.random() - 0.5) * 90;
+
+        flower.style.left = `${baseX + offsetX}px`;
+        flower.style.top = `${baseY + offsetY}px`;
+        flower.style.setProperty("--drift", `${drift}px`);
+        flower.style.animationDelay = `${i * 0.06}s`;
+
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 1700);
+      }
+    }
+
+    optionalDecideBtn.addEventListener("click", (e) => {
+      state.leaveEverythingToMe = !state.leaveEverythingToMe;
+      optionalDecideBtn.classList.toggle("selected", state.leaveEverythingToMe);
+
+      if (state.leaveEverythingToMe) {
+        popFlowers(e);
+      }
+
+      updatePreview();
+    });
+
     const decisionView = document.querySelector("#decisionView");
     const gentlePassView = document.querySelector("#gentlePassView");
     const celebrationView = document.querySelector("#celebrationView");
@@ -793,13 +848,19 @@
       const me = senderInput.value.trim() || "me";
 
       document.querySelector("#celebrationText").textContent =
-        `Alright! It's a deal, ${who} just send me when you're free no pressure at all. Thank you from ${me}.`;
+        `Alright! It's a deal, ${who}. Just send me when you're free. Thank you from ${me}.`;
 
-      document.querySelector("#finalSummaryBox").innerHTML =
-        `<strong>Picked idea:</strong><br>` +
-        `Drink: ${state.drink}<br>` +
-        `When: ${getTimeText()}<br>` +
-        `Spot: ${state.spot}`;
+      if (state.leaveEverythingToMe) {
+        document.querySelector("#finalSummaryBox").innerHTML =
+          `<strong>Picked idea:</strong><br>` +
+          `I’ll decide everything just send me your available day 🌸`;
+      } else {
+        document.querySelector("#finalSummaryBox").innerHTML =
+          `<strong>Picked idea:</strong><br>` +
+          `Drink: ${state.drink}<br>` +
+          `When: ${getTimeText()}<br>` +
+          `Spot: ${state.spot}`;
+      }
 
       showOnly(celebrationView);
     });
